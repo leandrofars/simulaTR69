@@ -1,11 +1,13 @@
 package simulator
 
 import (
+	"context"
+
 	"github.com/localhots/SimulaTR69/datamodel"
 	"github.com/localhots/SimulaTR69/rpc"
 )
 
-func (s *Simulator) handleSetParameterValues(envID string, r *rpc.SetParameterValuesRequest) *rpc.EnvelopeEncoder {
+func (s *Simulator) handleSetParameterValues(ctx context.Context, envID string, r *rpc.SetParameterValuesRequest) *rpc.EnvelopeEncoder {
 	vals := r.ParameterList.ParameterValues
 	params := make([]datamodel.Parameter, 0, len(vals))
 	for _, v := range vals {
@@ -35,6 +37,9 @@ func (s *Simulator) handleSetParameterValues(envID string, r *rpc.SetParameterVa
 	s.metrics.ParametersWritten.Add(float64(len(params)))
 	s.dm.SetValues(params)
 	s.dm.SetParameterKey(r.ParameterKey)
+	for _, d := range requestedDiagnostics(params) {
+		s.scheduleDiagnostic(ctx, d)
+	}
 	resp := rpc.NewEnvelope(envID)
 	resp.Body.SetParameterValuesResponse = &rpc.SetParameterValuesResponseEncoder{
 		Status: 0,

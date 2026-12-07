@@ -92,6 +92,18 @@ var Config struct {
 	// sending a request or respoding to an ACS command. It can be used to
 	// simulate slow devices.
 	ArtificialLatency time.Duration `env:"ARTIFICIAL_LATENCY, default=0s"`
+
+	// DiagnosticsPingRTT is the round trip time reported by simulated ping
+	// diagnostics. Each echo varies by up to 15%.
+	DiagnosticsPingRTT time.Duration `env:"DIAGNOSTICS_PING_RTT, default=12ms"`
+
+	// DiagnosticsDownloadMbps is the throughput, in Mbit/s, reported by
+	// simulated download diagnostics. Each test varies by up to 15%.
+	DiagnosticsDownloadMbps float64 `env:"DIAGNOSTICS_DOWNLOAD_MBPS, default=500"`
+
+	// DiagnosticsUploadMbps is the throughput, in Mbit/s, reported by
+	// simulated upload diagnostics. Each test varies by up to 15%.
+	DiagnosticsUploadMbps float64 `env:"DIAGNOSTICS_UPLOAD_MBPS, default=200"`
 }
 
 // ErrNoCreds is returned when ACS authentication is configured for digest

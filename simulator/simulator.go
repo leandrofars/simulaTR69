@@ -189,7 +189,7 @@ func (s *Simulator) handleEnvelope(ctx context.Context, env *rpc.EnvelopeDecoder
 		return s.handleGetRPCMethods(ctx, envID)
 	case env.Body.SetParameterValues != nil:
 		env.Body.SetParameterValues.Debug(ctx, s.logger)
-		return s.handleSetParameterValues(envID, env.Body.SetParameterValues)
+		return s.handleSetParameterValues(ctx, envID, env.Body.SetParameterValues)
 	case env.Body.GetParameterValues != nil:
 		env.Body.GetParameterValues.Debug(ctx, s.logger)
 		return s.handleGetParameterValues(envID, env.Body.GetParameterValues)
